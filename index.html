@@ -50,6 +50,7 @@ p{margin:0 0 12px;max-width:72ch}
 .takes{margin:0;padding-left:38px;display:grid;gap:8px}.takes li{padding-left:4px}.takes li::marker{font:11px var(--head);color:var(--mag)}
 .hero-vid{border:2px solid var(--navy);background:#fff;margin-bottom:16px;aspect-ratio:16/9}.hero-vid video{display:block;width:100%;height:100%}
 .sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sq>.box{margin:0}.sq>.wide{grid-column:1/-1}.two{align-items:stretch}.col{display:flex;flex-direction:column;gap:16px}.col>.box{margin:0}.col>.grow{flex:1;display:flex;flex-direction:column}.grow .nums{flex:1;grid-auto-rows:1fr}.grow .tag{align-self:flex-start}.wide p{max-width:none}@media(min-width:701px){.wide .cols2{columns:2;column-gap:32px}}
+a.li{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.li:hover{color:var(--mag)}header a.li{color:#fff}.marq a.li{color:#fff}
 .key{font-size:15px;line-height:1.65;color:var(--fg)}
 .nums{display:grid;grid-template-columns:1fr;gap:8px}
 .num{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;border:1px solid var(--hair);padding:8px 10px;background:var(--panel)}
@@ -90,18 +91,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 </style>
 </head>
 <body>
-<div class="marq"><span>*** ATTRIB @ NEURIPS 2026, SYDNEY *** // ATTRIBUTE THE STATISTIC YOU EVALUATE, NOT THE TRAINING LOSS // REMOVING THE TOP 10% RAISES COHEN'S D IN ALL FOUR DISEASES AND EVERY SEED // RANDOM REMOVAL LEAVES D FLAT, EVEN AT 50% //</span></div>
+<div class="marq"><span>*** <a class="li" href="https://attrib-workshop.cc" target="_blank" rel="noopener">ATTRIB @ NEURIPS 2026, SYDNEY</a> *** // ATTRIBUTE THE STATISTIC YOU EVALUATE, NOT THE TRAINING LOSS // REMOVING THE TOP 10% RAISES COHEN'S D IN ALL FOUR DISEASES AND EVERY SEED // RANDOM REMOVAL LEAVES D FLAT, EVEN AT 50% //</span></div>
 
 <div class="page">
   <div class="screen">
     <header>
       <div style="position:relative;z-index:1">
         <h1>Attributing Cohen's d: Training Data Attribution for Disease Related Effects in Normative Age Biomarkers</h1>
-        <p>Jakob Snel // Marc‑André Schulz // University of Tübingen</p>
+        <p><a class="li" href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">Jakob Snel</a> // <a class="li" href="https://www.linkedin.com/in/ma-schulz/" target="_blank" rel="noopener">Marc‑André Schulz</a> // University of Tübingen</p>
       </div>
       <a class="cta" href="pdf/paper.pdf">PAPER PDF</a>
     </header>
-    <div class="strip"><span>ATTRIB WORKSHOP // NEURIPS 2026</span><time id="date"></time></div>
+    <div class="strip"><span><a class="li" href="https://attrib-workshop.cc" target="_blank" rel="noopener">ATTRIB WORKSHOP</a> // NEURIPS 2026</span><time id="date"></time></div>
     <nav id="nav">
       <a href="#overview">OVERVIEW</a><a href="#slides">SLIDES</a><a href="#poster">POSTER</a><a href="#paper">PAPER</a><a href="#cite">CITE</a>
     </nav>
@@ -117,7 +118,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
             <div class="box grow"><h2>&gt;&gt; ABSTRACT</h2>
               <div class="cols2">
               <p>Normative age models are trained to predict chronological age in a nominally healthy cohort. In patients, the gap between predicted and chronological age is read as disease risk. We attribute the disease related effect size of the age gap directly to individual training samples, rather than using a prediction level loss as the attribution target. For Cohen's <i>d</i>, the resulting closed form influence functional, validated against leave one out retraining, ranks training samples by their effect on held out case control separation.</p>
-              <p>Across four diseases and two biomarker modalities in UK Biobank, removing the 10% most influential training samples raises held out disease related effect size in every seed. It more than doubles the metabolomic age effect for type 2 diabetes and raises the brain age effect for multiple sclerosis by roughly a third. Random removal leaves effect size flat even at 50% removal. Flagged subjects, missed by diagnosis based exclusion, show elevated cardiometabolic markers the model never sees, consistent with subclinical contamination of the reference cohort. We release our influence function package pyinfluence.</p>
+              <p>Across four diseases and two biomarker modalities in UK Biobank, removing the 10% most influential training samples raises held out disease related effect size in every seed. It more than doubles the metabolomic age effect for type 2 diabetes and raises the brain age effect for multiple sclerosis by roughly a third. Random removal leaves effect size flat even at 50% removal. Flagged subjects, missed by diagnosis based exclusion, show elevated cardiometabolic markers the model never sees, consistent with subclinical contamination of the reference cohort. We release our influence function package <a class="li" href="https://github.com/maschulz/pyinfluence" target="_blank" rel="noopener">pyinfluence</a>.</p>
               </div>
             </div>
           </div>
@@ -132,7 +133,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
               </div>
             </div>
             <div class="box"><h2>&gt;&gt; AUTHORS</h2>
-              <p style="margin-bottom:8px">Jakob Snel <sup>1,2</sup><br>Marc‑André Schulz <sup>1,2,3,4</sup></p>
+              <p style="margin-bottom:8px"><a class="li" href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">Jakob Snel</a> <sup>1,2</sup><br><a class="li" href="https://www.linkedin.com/in/ma-schulz/" target="_blank" rel="noopener">Marc‑André Schulz</a> <sup>1,2,3,4</sup></p>
               <div class="aff">1 Hertie Institute for AI in Brain Health, University of Tübingen<br>2 Tübingen AI Center<br>3 Charité Universitätsmedizin Berlin<br>4 German Center for Mental Health (DZPG)</div>
             </div>
           </div>
@@ -176,13 +177,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
           <p style="margin-top:12px"><button class="btn" id="copy">COPY</button></p>
         </div>
         <div class="box"><h2>&gt;&gt; CONTACT</h2>
-          <p>Jakob Snel<br><a href="mailto:jakobsnelnotavailable@gmail.com">jakobsnelnotavailable@gmail.com</a></p>
-          <p>Marc‑André Schulz<br><a href="mailto:marc-andre.schulz@uni-tuebingen.de">marc-andre.schulz@uni-tuebingen.de</a></p>
+          <p><a class="li" href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">Jakob Snel</a><br><a href="mailto:jakobsnelnotavailable@gmail.com">jakobsnelnotavailable@gmail.com</a></p>
+          <p><a class="li" href="https://www.linkedin.com/in/ma-schulz/" target="_blank" rel="noopener">Marc‑André Schulz</a><br><a href="mailto:marc-andre.schulz@uni-tuebingen.de">marc-andre.schulz@uni-tuebingen.de</a></p>
         </div>
       </section>
 
     </main>
-    <footer><span>Funded by the DFG, project IDs 565356445 and 586414057. UK Biobank project 33073.</span><span>© 2026 Snel &amp; Schulz</span></footer>
+    <footer><span>Funded by the DFG, project IDs 565356445 and 586414057. UK Biobank project 33073.</span><span>© 2026 <a class="li" href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">Snel</a> &amp; <a class="li" href="https://www.linkedin.com/in/ma-schulz/" target="_blank" rel="noopener">Schulz</a></span></footer>
   </div>
 </div>
 <div class="lb" id="lb" role="dialog" aria-label="Poster"><button class="ab lbx" id="lbx" aria-label="Close">✕</button><img src="img/poster.jpg" alt="ATTRIB 2026 poster, full size" id="lbimg"></div>
