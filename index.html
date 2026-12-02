@@ -51,7 +51,7 @@ p{margin:0 0 12px;max-width:72ch}
 .takes{margin:0;padding-left:38px;display:grid;gap:8px}.takes li{padding-left:4px}.takes li::marker{font:11px var(--head);color:var(--mag)}
 .hero-vid{border:2px solid var(--navy);background:#fff;margin-bottom:16px;aspect-ratio:16/9}.hero-vid video{display:block;width:100%;height:100%}
 .sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sq>.box{margin:0}.sq>.wide{grid-column:1/-1}.two{align-items:stretch}.col{display:flex;flex-direction:column;gap:16px}.col>.box{margin:0}.col>.grow{flex:1;display:flex;flex-direction:column}.grow .nums{flex:1;grid-auto-rows:1fr}.grow .tag{align-self:flex-start}.wide p{max-width:none}@media(min-width:701px){.wide .cols2{columns:2;column-gap:32px}}
-a.li{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.li:hover{color:var(--mag)}header a.li{color:#fff}.marq a.li{color:#fff}
+a.li{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.li:hover{color:var(--mag)}header a.li{color:#fff}.marq a.li{color:#fff}.marq:hover .track,.marq:active .track{animation-play-state:paused}
 .key{font-size:15px;line-height:1.65;color:var(--fg)}
 .nums{display:grid;grid-template-columns:1fr;gap:8px}
 .num{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;border:1px solid var(--hair);padding:8px 10px;background:var(--panel)}
@@ -87,7 +87,7 @@ pre{overflow-x:auto;background:#e8f6f9;color:#004f70;border:1px solid #9fd3e6;pa
 .btn:hover{background:#b00c71}
 a.btn{display:inline-block;text-decoration:none}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 18px;border-top:2px solid var(--navy);background:#e8f6f9;font-size:11px;color:var(--grey)}
-@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}.marq .track{animation:none;padding-left:14px}.marq .track span+span{display:none}.view.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.marq .track{animation-duration:80s}.view.on{animation:none}}
 @media(max-width:700px){.grid,.pwrap{grid-template-columns:1fr}.page{margin:10px 6px}main{padding:10px}header h1{font-size:11px}nav a{padding:12px 10px;font-size:9px}.cta{display:none}}
 </style>
 </head>
