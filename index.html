@@ -47,6 +47,7 @@ main{padding:18px}
 .box h2::after{content:"·"}
 .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
 p{margin:0 0 12px;max-width:72ch}
+.takes{margin:0;padding-left:22px;display:grid;gap:8px}.takes li{padding-left:4px}.takes li::marker{font:11px var(--head);color:var(--mag)}
 .key{font-size:15px;line-height:1.65;color:var(--fg)}
 .nums{display:grid;grid-template-columns:1fr;gap:8px}
 .num{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;border:1px solid var(--hair);padding:8px 10px;background:var(--panel)}
@@ -110,6 +111,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
           <div>
             <div class="box"><h2>&gt;&gt; TL;DR</h2>
               <p class="key">Normative age models are trained on prediction loss but judged by how well the age gap separates patients from controls. We attribute that separation, Cohen's <i>d</i>, directly to individual training samples. Removing the 10% most influential samples raises held out <i>d</i> in all four diseases and every seed, while random removal of the same number does nothing.</p>
+            </div>
+            <div class="box"><h2>&gt;&gt; TAKE HOME</h2>
+              <ol class="takes">
+                <li><b>Attribute the statistic you evaluate</b>, not the training loss.</li>
+                <li><b>Pair every attribution arm with a random arm</b> of the same size and report the paired change.</li>
+                <li><b>Report who gets flagged</b> alongside the removal curves.</li>
+              </ol>
             </div>
             <div class="box"><h2>&gt;&gt; ABSTRACT</h2>
               <p>Normative age models are trained to predict chronological age in a nominally healthy cohort. In patients, the gap between predicted and chronological age is read as disease risk. We attribute the disease related effect size of the age gap directly to individual training samples, rather than using a prediction level loss as the attribution target. For Cohen's <i>d</i>, the resulting closed form influence functional, validated against leave one out retraining, ranks training samples by their effect on held out case control separation.</p>
