@@ -19,8 +19,8 @@ body{background:var(--bg) radial-gradient(circle at 1px 1px,#8fcde3 1px,transpar
 a{color:var(--navy)}
 ::selection{background:var(--mag);color:#fff}
 .marq{background:var(--mag);color:#fff;border-bottom:2px solid #b00c71;overflow:hidden;white-space:nowrap;font:10px/1 var(--head);padding:7px 0}
-.marq span{display:inline-block;padding-left:100%;animation:sc 38s linear infinite}
-@keyframes sc{to{transform:translateX(-100%)}}
+.marq .track{display:flex;width:max-content;animation:sc 40s linear infinite;will-change:transform}.marq .track span{flex:none;padding-right:2em}
+@keyframes sc{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .page{max-width:1040px;margin:24px auto;padding:4px;background:#e8f6f9;border:2px solid #81cbe4;position:relative}
 .screen{border:2px solid var(--navy);background:var(--panel);overflow:hidden}
 .screw{position:absolute;width:10px;height:10px;border-radius:50%;background:#cceaf5;border:1px solid #0098cd;z-index:2}
@@ -87,12 +87,12 @@ pre{overflow-x:auto;background:#e8f6f9;color:#004f70;border:1px solid #9fd3e6;pa
 .btn:hover{background:#b00c71}
 a.btn{display:inline-block;text-decoration:none}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 18px;border-top:2px solid var(--navy);background:#e8f6f9;font-size:11px;color:var(--grey)}
-@media (prefers-reduced-motion:reduce){.marq span{animation:none;padding-left:14px}.view.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}.marq .track{animation:none;padding-left:14px}.marq .track span+span{display:none}.view.on{animation:none}}
 @media(max-width:700px){.grid,.pwrap{grid-template-columns:1fr}.page{margin:10px 6px}main{padding:10px}header h1{font-size:11px}nav a{padding:12px 10px;font-size:9px}.cta{display:none}}
 </style>
 </head>
 <body>
-<div class="marq"><span>*** <a class="li" href="https://attrib-workshop.cc" target="_blank" rel="noopener">ATTRIB @ NEURIPS 2026, SYDNEY</a> *** // ATTRIBUTE THE STATISTIC YOU EVALUATE, NOT THE TRAINING LOSS // REMOVING THE TOP 10% RAISES COHEN'S D IN ALL FOUR DISEASES AND EVERY SEED // RANDOM REMOVAL LEAVES D FLAT, EVEN AT 50% //</span></div>
+<div class="marq" aria-label="News ticker"><div class="track"><span>*** <a class="li" href="https://attrib-workshop.cc" target="_blank" rel="noopener">ATTRIB @ NEURIPS 2026, SYDNEY</a> *** // ATTRIBUTE THE STATISTIC YOU EVALUATE, NOT THE TRAINING LOSS // REMOVING THE TOP 10% RAISES COHEN'S D IN ALL FOUR DISEASES AND EVERY SEED // RANDOM REMOVAL LEAVES D FLAT, EVEN AT 50% //&nbsp;</span><span aria-hidden="true">*** <a class="li" href="https://attrib-workshop.cc" target="_blank" rel="noopener">ATTRIB @ NEURIPS 2026, SYDNEY</a> *** // ATTRIBUTE THE STATISTIC YOU EVALUATE, NOT THE TRAINING LOSS // REMOVING THE TOP 10% RAISES COHEN'S D IN ALL FOUR DISEASES AND EVERY SEED // RANDOM REMOVAL LEAVES D FLAT, EVEN AT 50% //&nbsp;</span></div></div>
 
 <div class="page">
   <div class="screen">
