@@ -48,6 +48,7 @@ main{padding:18px}
 .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
 p{margin:0 0 12px;max-width:72ch}
 .takes{margin:0;padding-left:38px;display:grid;gap:8px}.takes li{padding-left:4px}.takes li::marker{font:11px var(--head);color:var(--mag)}
+.hero-vid{border:2px solid var(--navy);background:#fff;margin-bottom:16px;aspect-ratio:16/9}.hero-vid video{display:block;width:100%;height:100%}
 .key{font-size:15px;line-height:1.65;color:var(--fg)}
 .nums{display:grid;grid-template-columns:1fr;gap:8px}
 .num{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;border:1px solid var(--hair);padding:8px 10px;background:var(--panel)}
@@ -107,6 +108,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <main>
 
       <section class="view" id="v-overview">
+        <div class="hero-vid"><video src="media/animation.mp4" poster="media/animation.jpg" autoplay muted loop playsinline preload="auto" aria-label="Animation: removing flagged training samples widens the age gap separation d between normative and diseased subjects"></video></div>
         <div class="grid">
           <div>
             <div class="box"><h2>&gt;&gt; TL;DR</h2>
