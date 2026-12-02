@@ -49,6 +49,7 @@ main{padding:18px}
 p{margin:0 0 12px;max-width:72ch}
 .takes{margin:0;padding-left:38px;display:grid;gap:8px}.takes li{padding-left:4px}.takes li::marker{font:11px var(--head);color:var(--mag)}
 .hero-vid{border:2px solid var(--navy);background:#fff;margin-bottom:16px;aspect-ratio:16/9}.hero-vid video{display:block;width:100%;height:100%}
+.sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sq>.box{margin:0}.sq>.wide{grid-column:1/-1}.wide p{max-width:none}@media(min-width:701px){.wide .cols2{columns:2;column-gap:32px}}
 .key{font-size:15px;line-height:1.65;color:var(--fg)}
 .nums{display:grid;grid-template-columns:1fr;gap:8px}
 .num{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;border:1px solid var(--hair);padding:8px 10px;background:var(--panel)}
@@ -109,24 +110,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 
       <section class="view" id="v-overview">
         <div class="hero-vid"><video src="media/animation.mp4" poster="media/animation.jpg" autoplay muted loop playsinline preload="auto" aria-label="Animation: removing flagged training samples widens the age gap separation d between normative and diseased subjects"></video></div>
-        <div class="grid">
-          <div>
+        <div class="grid sq">
             <div class="box"><h2>&gt;&gt; TL;DR</h2>
               <p class="key">Normative age models are trained on prediction loss but judged by how well the age gap separates patients from controls. We attribute that separation, Cohen's <i>d</i>, directly to individual training samples. Removing the 10% most influential samples raises held out <i>d</i> in all four diseases and every seed, while random removal of the same number does nothing.</p>
             </div>
-            <div class="box"><h2>&gt;&gt; TAKE HOME</h2>
-              <ol class="takes">
-                <li><b>Attribute the statistic you evaluate</b>, not the training loss.</li>
-                <li><b>Pair every attribution arm with a random arm</b> of the same size and report the paired change.</li>
-                <li><b>Report who gets flagged</b> alongside the removal curves.</li>
-              </ol>
-            </div>
-            <div class="box"><h2>&gt;&gt; ABSTRACT</h2>
-              <p>Normative age models are trained to predict chronological age in a nominally healthy cohort. In patients, the gap between predicted and chronological age is read as disease risk. We attribute the disease related effect size of the age gap directly to individual training samples, rather than using a prediction level loss as the attribution target. For Cohen's <i>d</i>, the resulting closed form influence functional, validated against leave one out retraining, ranks training samples by their effect on held out case control separation.</p>
-              <p>Across four diseases and two biomarker modalities in UK Biobank, removing the 10% most influential training samples raises held out disease related effect size in every seed. It more than doubles the metabolomic age effect for type 2 diabetes and raises the brain age effect for multiple sclerosis by roughly a third. Random removal leaves effect size flat even at 50% removal. Flagged subjects, missed by diagnosis based exclusion, show elevated cardiometabolic markers the model never sees, consistent with subclinical contamination of the reference cohort. We release our influence function package pyinfluence.</p>
-            </div>
-          </div>
-          <div>
             <div class="box"><h2>&gt;&gt; CHANGE IN D</h2>
               <span class="tag">TOP 10% REMOVED</span>
               <div class="nums">
@@ -136,11 +123,23 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
                 <div class="num"><b>+156%</b><span>Chronic kidney disease<br><small>metabolomic age, 0.36 → 0.92</small></span></div>
               </div>
             </div>
+            <div class="box"><h2>&gt;&gt; TAKE HOME</h2>
+              <ol class="takes">
+                <li><b>Attribute the statistic you evaluate</b>, not the training loss.</li>
+                <li><b>Pair every attribution arm with a random arm</b> of the same size and report the paired change.</li>
+                <li><b>Report who gets flagged</b> alongside the removal curves.</li>
+              </ol>
+            </div>
             <div class="box"><h2>&gt;&gt; AUTHORS</h2>
               <p style="margin-bottom:8px">Jakob Snel <sup>1,2</sup><br>Marc‑André Schulz <sup>1,2,3,4</sup></p>
               <div class="aff">1 Hertie Institute for AI in Brain Health, University of Tübingen<br>2 Tübingen AI Center<br>3 Charité Universitätsmedizin Berlin<br>4 German Center for Mental Health (DZPG)</div>
             </div>
-          </div>
+            <div class="box wide"><h2>&gt;&gt; ABSTRACT</h2>
+              <div class="cols2">
+              <p>Normative age models are trained to predict chronological age in a nominally healthy cohort. In patients, the gap between predicted and chronological age is read as disease risk. We attribute the disease related effect size of the age gap directly to individual training samples, rather than using a prediction level loss as the attribution target. For Cohen's <i>d</i>, the resulting closed form influence functional, validated against leave one out retraining, ranks training samples by their effect on held out case control separation.</p>
+              <p>Across four diseases and two biomarker modalities in UK Biobank, removing the 10% most influential training samples raises held out disease related effect size in every seed. It more than doubles the metabolomic age effect for type 2 diabetes and raises the brain age effect for multiple sclerosis by roughly a third. Random removal leaves effect size flat even at 50% removal. Flagged subjects, missed by diagnosis based exclusion, show elevated cardiometabolic markers the model never sees, consistent with subclinical contamination of the reference cohort. We release our influence function package pyinfluence.</p>
+              </div>
+            </div>
         </div>
       </section>
 
