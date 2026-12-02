@@ -101,7 +101,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     </header>
     <div class="strip"><span>ATTRIB WORKSHOP // NEURIPS 2026</span><time id="date"></time></div>
     <nav id="nav">
-      <a href="#overview">OVERVIEW</a><a href="#slides">SLIDES</a><a href="#poster">POSTER</a><a href="#paper">PAPER</a><a href="#cite">CITE</a>
+      <a href="#overview">OVERVIEW</a><a href="#slides">SLIDES</a><a href="#paper">PAPER</a><a href="#cite">CITE</a>
     </nav>
     <main>
 
@@ -142,16 +142,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
         <p style="text-align:center;margin-top:12px"><a class="btn" href="pdf/slides.pdf" download>DOWNLOAD SLIDES PDF</a></p>
       </section>
 
-      <section class="view" id="v-poster">
-        <div class="pwrap">
-          <button class="pbtn" id="popen" aria-label="Open poster"><img src="img/poster.jpg" alt="ATTRIB 2026 poster" loading="lazy"></button>
-          <div class="box"><h2>&gt;&gt; POSTER</h2>
-            <p>Presented at the ATTRIB workshop, NeurIPS 2026 in Sydney.</p>
-            <p>Click the poster to open it, click again to zoom in.</p>
-            <p><a class="btn" href="pdf/poster.pdf" download>DOWNLOAD POSTER PDF</a></p>
-          </div>
-        </div>
-      </section>
 
       <section class="view" id="v-paper">
         <div class="deckhead"><span id="pg">PAGE 1/17</span><a href="pdf/paper.pdf" download style="color:inherit">DOWNLOAD PDF</a></div>
@@ -180,7 +170,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <footer><span>Funded by the DFG, project IDs 565356445 and 586414057. UK Biobank project 33073.</span><span>© 2026 Snel &amp; Schulz</span></footer>
   </div>
 </div>
-<div class="lb" id="lb" role="dialog" aria-label="Poster"><button class="ab lbx" id="lbx" aria-label="Close">✕</button><img src="img/poster.jpg" alt="ATTRIB 2026 poster, full size" id="lbimg"></div>
 
 <script>
 {
@@ -188,7 +177,7 @@ const $=id=>document.getElementById(id);
 const d=new Date();$('date').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 
 /* tabs on hash */
-const views=['overview','slides','poster','paper','cite'];
+const views=['overview','slides','paper','cite'];
 const show=()=>{let h=location.hash.slice(1);if(!views.includes(h))h='overview';
   views.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
@@ -207,20 +196,10 @@ $('deck').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClient
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():$('deck').requestFullscreen().catch(()=>{})}catch(e){}};
 $('fs').onclick=fs;
 addEventListener('keydown',e=>{
-  if($('lb').classList.contains('open')){if(e.key==='Escape')closeLb();return}
   if(!$('v-slides').classList.contains('on'))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}
   else if(e.key==='f'||e.key==='F')fs()});
-
-/* poster */
-const lb=$('lb');
-const closeLb=()=>{lb.classList.remove('open','z');document.body.style.overflow=''};
-$('popen').onclick=()=>{lb.classList.add('open');document.body.style.overflow='hidden';$('lbx').focus()};
-$('lbx').onclick=closeLb;
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-$('lbimg').onclick=e=>{const zin=!lb.classList.contains('z');const r=e.target.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
-  lb.classList.toggle('z');if(zin){const im=e.target;lb.scrollLeft=fx*im.offsetWidth-innerWidth/2;lb.scrollTop=fy*im.offsetHeight-innerHeight/2}};
 
 /* paper */
 let loaded=false;
