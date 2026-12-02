@@ -49,7 +49,7 @@ main{padding:18px}
 p{margin:0 0 12px;max-width:72ch}
 .takes{margin:0;padding-left:38px;display:grid;gap:8px}.takes li{padding-left:4px}.takes li::marker{font:11px var(--head);color:var(--mag)}
 .hero-vid{border:2px solid var(--navy);background:#fff;margin-bottom:16px;aspect-ratio:16/9}.hero-vid video{display:block;width:100%;height:100%}
-.sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sq>.box{margin:0}.sq>.wide{grid-column:1/-1}.wide p{max-width:none}@media(min-width:701px){.wide .cols2{columns:2;column-gap:32px}}
+.sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sq>.box{margin:0}.sq>.wide{grid-column:1/-1}.sq>.tall{grid-row:span 2;display:flex;flex-direction:column}.tall .nums{flex:1;grid-auto-rows:1fr}.tall .tag{align-self:flex-start}.wide p{max-width:none}@media(min-width:701px){.wide .cols2{columns:2;column-gap:32px}}
 .key{font-size:15px;line-height:1.65;color:var(--fg)}
 .nums{display:grid;grid-template-columns:1fr;gap:8px}
 .num{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;border:1px solid var(--hair);padding:8px 10px;background:var(--panel)}
@@ -113,7 +113,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
             <div class="box"><h2>&gt;&gt; TL;DR</h2>
               <p class="key">Normative age models are trained on prediction loss but judged by how well the age gap separates patients from controls. We attribute that separation, Cohen's <i>d</i>, directly to individual training samples. Removing the 10% most influential samples raises held out <i>d</i> in all four diseases and every seed, while random removal of the same number does nothing.</p>
             </div>
-            <div class="box"><h2>&gt;&gt; CHANGE IN D</h2>
+            <div class="box tall"><h2>&gt;&gt; CHANGE IN D</h2>
               <span class="tag">TOP 10% REMOVED</span>
               <div class="nums">
                 <div class="num"><b>+30%</b><span>Multiple sclerosis<br><small>brain age, 0.67 → 0.87</small></span></div>
@@ -121,13 +121,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
                 <div class="num"><b>+139%</b><span>Type 2 diabetes<br><small>metabolomic age, 0.60 → 1.44</small></span></div>
                 <div class="num"><b>+156%</b><span>Chronic kidney disease<br><small>metabolomic age, 0.36 → 0.92</small></span></div>
               </div>
-            </div>
-            <div class="box"><h2>&gt;&gt; TAKE HOME</h2>
-              <ol class="takes">
-                <li><b>Attribute the statistic you evaluate</b>, not the training loss.</li>
-                <li><b>Pair every attribution arm with a random arm</b> of the same size and report the paired change.</li>
-                <li><b>Report who gets flagged</b> alongside the removal curves.</li>
-              </ol>
             </div>
             <div class="box"><h2>&gt;&gt; AUTHORS</h2>
               <p style="margin-bottom:8px">Jakob Snel <sup>1,2</sup><br>Marc‑André Schulz <sup>1,2,3,4</sup></p>
