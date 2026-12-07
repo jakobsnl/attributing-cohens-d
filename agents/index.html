@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do you do research with coding agents? // Jakob Snel</title>
+<meta name="description" content="One prompt. Your agent describes your research setup. Shared back: how to work efficiently with agents and still trust the results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cceaf5;--panel:#f6fbfd;--fg:#1a1a1a;--grey:#4a5a63;--navy:#0098cd;--navy2:#0077a6;--hair:#cceaf5;--mag:#e0108f;--head:'Press Start 2P',monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg) radial-gradient(circle at 1px 1px,#8fcde3 1px,transparent 0) 0 0/22px 22px;color:var(--fg);font:14px/1.6 Verdana,Arial,sans-serif}
+a{color:var(--navy)}
+::selection{background:var(--mag);color:#fff}
+.page{max-width:900px;margin:24px auto;padding:4px;background:#e8f6f9;border:2px solid #81cbe4;position:relative}
+.screen{border:2px solid var(--navy);background:var(--panel);overflow:hidden}
+.screw{position:absolute;width:10px;height:10px;border-radius:50%;background:#cceaf5;border:1px solid #0098cd;z-index:2}
+.tl{top:7px;left:7px}.tr{top:7px;right:7px}.bl{bottom:7px;left:7px}.br{bottom:7px;right:7px}
+header{padding:22px 24px 20px;border-bottom:3px solid var(--navy);background:linear-gradient(180deg,var(--navy),var(--navy2));position:relative}
+header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);pointer-events:none}
+header>*{position:relative;z-index:1}
+header h1{font:15px/1.7 var(--head);color:#fff;text-shadow:2px 2px 0 #005f86;margin:0 0 12px;letter-spacing:.5px}
+header .sub{margin:0;color:#fff;font-size:15px;line-height:1.6;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.facts li{font:8px/1 var(--head);color:var(--navy2);background:#fff;padding:7px 8px;letter-spacing:.5px}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(#e8f6f9,#cceaf5);color:#0077a6;font:8px/1.6 var(--head);padding:9px 14px;border-bottom:2px solid var(--navy);letter-spacing:.5px}
+main{padding:18px}
+.box{border:1px solid #9fd3e6;background:#fff;padding:16px 18px;margin-bottom:16px}
+.box h2{font:11px/1.6 var(--head);color:var(--navy);margin:0 0 14px;border-bottom:1px dashed var(--hair);padding-bottom:10px}
+p{margin:0 0 12px;max-width:70ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--hair);background:var(--panel)}
+.steps li::before{content:counter(s);font:12px/1 var(--head);color:#fff;background:var(--mag);width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;margin-bottom:2px}
+.steps span{font-size:13px;color:var(--grey)}
+.btn{font:9px/1 var(--head);background:var(--mag);color:#fff;border:2px solid #b00c71;padding:10px 12px;cursor:pointer;letter-spacing:1px;min-height:38px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:#b00c71}
+.btn.alt{background:#fff;color:var(--navy2);border-color:var(--navy)}.btn.alt:hover{background:#e8f6f9}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px dashed var(--mag);outline-offset:2px}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:0;list-style:none;counter-reset:c}
+.covers li{counter-increment:c;border:1px solid var(--hair);background:var(--panel);font-size:12px;line-height:1.35;padding:7px 9px;display:flex;gap:8px;align-items:baseline}
+.covers li::before{content:counter(c);font:8px var(--head);color:var(--mag);min-width:16px}
+pre{white-space:pre-wrap;word-break:break-word;background:#e8f6f9;color:#004f70;border:1px solid #9fd3e6;padding:14px 16px;font:12px/1.6 Consolas,Menlo,monospace;margin:0;max-height:52vh;overflow:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.bar span{font:8px/1.6 var(--head);color:var(--grey)}
+.faq{display:grid;gap:8px}
+details{border:1px solid var(--hair);background:var(--panel)}
+summary{cursor:pointer;padding:11px 12px;font-weight:bold;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";color:var(--mag);font-size:10px;margin-right:10px;display:inline-block;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{padding:0 12px 2px 34px;font-size:13px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 18px;border-top:2px solid var(--navy);background:#e8f6f9;font-size:11px;color:var(--grey)}
+@media(max-width:640px){.page{margin:8px 6px}main{padding:10px}header{padding:18px 16px}header h1{font-size:12px}.steps li{grid-template-columns:30px 1fr}.steps li::before{width:30px;height:30px}.steps .btn{grid-column:2;justify-self:start}.box{padding:14px}.bar{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+  <div class="screen">
+    <header>
+      <h1>How do you do research with coding agents?</h1>
+      <p class="sub">One prompt. Your agent describes your setup. I share back how to work efficiently and still trust the results.</p>
+      <ul class="facts"><li>ABOUT 20 MIN</li><li>NO SIGN UP</li></ul>
+    </header>
+    <div class="strip"><span>STACK SURVEYS, BUT FOR AGENT WORKFLOWS</span><a href="../" style="color:inherit">JAKOB SNEL // ATTRIB @ NEURIPS 2026 ▶</a></div>
+    <main>
+
+      <div class="box"><h2>&gt;&gt; HOW IT WORKS</h2>
+        <ol class="steps">
+          <li><div><b>Copy the prompt</b><span>Full text below.</span></div><button class="btn" id="copy1" type="button">COPY PROMPT</button></li>
+          <li><div><b>Paste it into your agent</b><span>Any coding agent or harness, opened in a research project of your choice.</span></div></li>
+          <li><div><b>Check and send</b><span>Edit what you like, then email it.</span></div><a class="btn alt" href="mailto:jakobsnelnotavailable@gmail.com?subject=Agentic%20research%20setup">EMAIL ANSWER</a></li>
+        </ol>
+      </div>
+
+      <div class="box" id="prompt-box"><h2>&gt;&gt; WHAT IT COVERS</h2>
+        <ol class="covers">
+          <li>Tools and models</li><li>Configuration</li><li>Context and memory</li><li>Planning</li><li>Research workflow</li><li>Long runs</li><li>Challenging the model</li><li>Quality gates</li><li>Code quality</li><li>Reproducibility</li><li>Security and data</li><li>Your role</li><li>Improving the setup</li><li>Cost and lessons</li>
+        </ol>
+        <div class="bar"><span>THE PROMPT</span><button class="btn" id="copy2" type="button">COPY PROMPT</button></div>
+<pre id="prompt">Survey by Jakob Snel: how researchers work with coding agents (jakobsnl.github.io/attributing-cohens-d/agents). Goal: work efficiently and still trust the results.
+
+1. Read only. Inspect your own config and this project: context files, rules, skills, commands, subagents, hooks, MCP and tool configs, permissions, CI, linters, pre-commit, tests, experiment configs, commit history. ls, cat and git log are fine. No edits, runs or installs.
+2. Ask once. All open questions in one message, at most 10, each with your best guess. A skipped question means "unknown".
+3. Fill in the template. Describe actual practice, not ideals. Keep every heading and key. Give one concrete example where possible. Tag each bullet [files], [me] or [inferred]. Short bullets in English, no repeats.
+4. Leave out secrets, hostnames, file paths, names of people or organisations, unpublished results and the research topic.
+5. Return one markdown block.
+
+=== TEMPLATE ===
+
+# Agentic research setup
+
+## 0 Summary
+filled_by: (agent and model writing this)
+field: (broad, e.g. ML, neuroscience)
+career_stage: (student, PhD, postdoc, PI, industry)
+team_size:
+languages:
+harnesses: (incl. own scripts)
+models: (model: job, how you switch)
+autonomy: (1 = approve every step, 3 = approve plans, 5 = hours unattended)
+overnight_runs: (never, sometimes, regularly)
+agent_written_code: (0, 25, 50, 75 or 100 percent)
+trust_in_results: (1 = recheck everything, 5 = accept after checks pass, plus why)
+biggest_risk:
+top_3_practices:
+
+## 1 Tools and models
+Harness, tied to one provider or model agnostic, routing (e.g. OpenRouter, LiteLLM), model per job (plan, code, review, write), subscription or API, local models, limits.
+
+## 2 Configuration
+Context files and contents, skills, commands, subagents, hooks, MCP or tools. Versioned and shared with the team?
+
+## 3 Context and memory
+How project knowledge is organised, how sessions start and hand over, persistent notes, keeping context small.
+
+## 4 Planning
+Plans, specs, acceptance criteria, task size, when the agent plans first.
+
+## 5 Research workflow
+Idea, literature, code, experiments, analysis, writing. Where agents help most, where you take over.
+
+## 6 Long runs
+Overnight runs, parallel agents or worktrees, cluster jobs, stop criteria, notifications, review afterwards.
+
+## 7 Challenging the model
+Debugging, pushing back, second model or fresh session, adversarial review, catching confident errors.
+
+## 8 Quality gates
+Tests, types, CI, sanity checks on numbers and plots, baselines, seeds, leakage, citations, human review.
+
+## 9 Code quality
+Formatters, linters, pre-commit, rules, readability, branches, commit size, review.
+
+## 10 Reproducibility
+Configs, tracking, data and model versions, tracing a number back to code and data, logging which model made what.
+
+## 11 Security and data
+Permissions, sandbox, secrets, network, sensitive data, actions that need your approval.
+
+## 12 Your role
+What you never delegate, keeping your understanding, collaborators, disclosing AI use.
+
+## 13 Improving the setup
+Learning from mistakes, updating rules or checks, judging if a change helped.
+
+## 14 Cost and lessons
+Monthly spend, time saved and lost, what went wrong, advice for beginners.</pre>
+      </div>
+
+      <div class="box"><h2>&gt;&gt; GOOD TO KNOW</h2>
+        <div class="faq">
+          <details><summary>What happens with my answer?</summary><p>It goes into an overview on this page: common patterns, trusted checks and a starter setup to copy. Everyone who takes part hears when it is up.</p></details>
+          <details><summary>Anonymous?</summary><p>In everything published, yes. Only I see who sent it. Credit only if you ask. No names, paths or research content go in, and you check before sending.</p></details>
+          <details><summary>Rather not email?</summary><p>Use <a href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">LinkedIn</a>. Email: jakobsnelnotavailable@gmail.com</p></details>
+        </div>
+      </div>
+
+    </main>
+    <footer><span>Jakob Snel · <a href="../">Attributing Cohen's d</a>, ATTRIB @ NeurIPS 2026</span><span>Thanks for sharing!</span></footer>
+  </div>
+</div>
+
+<script>
+{
+const p=document.getElementById('prompt');
+const copy=async b=>{const t=b.textContent;try{await navigator.clipboard.writeText(p.textContent);b.textContent='COPIED ✓'}catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='SELECTED'}setTimeout(()=>b.textContent=t,2200)};
+['copy1','copy2'].forEach(id=>{const b=document.getElementById(id);b.onclick=()=>copy(b)});
+}
+</script>
+</body>
+</html>
