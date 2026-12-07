@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How do you do research with coding agents? // Jakob Snel</title>
+<title>What does your agentic research setup look like? // Jakob Snel</title>
 <meta name="description" content="One prompt. Your agent describes your research setup. Shared back: how to work efficiently with agents and still trust the results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -55,6 +55,7 @@ details[open] summary::before{transform:rotate(90deg)}
 details p{padding:0 12px 2px 34px;font-size:13px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 18px;border-top:2px solid var(--navy);background:#e8f6f9;font-size:11px;color:var(--grey)}
 @media(max-width:640px){.page{margin:8px 6px}main{padding:10px}header{padding:18px 16px}header h1{font-size:12px}.steps li{grid-template-columns:30px 1fr}.steps li::before{width:30px;height:30px}.steps .btn{grid-column:2;justify-self:start}.box{padding:14px}.bar{flex-wrap:wrap}}
+.small{font-size:12px;color:var(--grey)}
 </style>
 </head>
 <body>
@@ -62,19 +63,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
   <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
   <div class="screen">
     <header>
-      <h1>How do you do research with coding agents?</h1>
-      <p class="sub">One prompt. Your agent describes your setup. I share back how to work efficiently and still trust the results.</p>
+      <h1>What does your agentic research setup look like?</h1>
+      <p class="sub">Hey, it's Jakob, we met at NeurIPS in Sydney! Building a trustworthy and efficient agentic coding setup is not trivial, which is why I'd like to learn from how you do it. I'll bring the answers together and share what we learn with everyone who takes part. Copy the prompt into your agent, it does the rest.</p>
       <ul class="facts"><li>ABOUT 20 MIN</li><li>NO SIGN UP</li></ul>
     </header>
-    <div class="strip"><span>STACK SURVEYS, BUT FOR AGENT WORKFLOWS</span><a href="../" style="color:inherit">JAKOB SNEL // ATTRIB @ NEURIPS 2026 ▶</a></div>
+    <div class="strip"><span>AGENTIC WORKFLOW SURVEY</span><a href="../" style="color:inherit">JAKOB SNEL // ATTRIB @ NEURIPS 2026 ▶</a></div>
     <main>
 
       <div class="box"><h2>&gt;&gt; HOW IT WORKS</h2>
         <ol class="steps">
           <li><div><b>Copy the prompt</b><span>Full text below.</span></div><button class="btn" id="copy1" type="button">COPY PROMPT</button></li>
-          <li><div><b>Paste it into your agent</b><span>Any coding agent or harness, opened in a research project of your choice.</span></div></li>
-          <li><div><b>Check and send</b><span>Edit what you like, then email it.</span></div><a class="btn alt" href="mailto:jakobsnelnotavailable@gmail.com?subject=Agentic%20research%20setup">EMAIL ANSWER</a></li>
+          <li><div><b>Paste it into your agent</b><span>Start it inside a project, so it can read the setup.</span></div></li>
+          <li><div><b>Approve sending</b></div></li>
         </ol>
+        <p class="small" style="margin:12px 0 0">Agent can't send? <a href="mailto:jakobsnelnotavailable@gmail.com?subject=Agentic%20research%20setup">Email the answer</a> instead.</p>
       </div>
 
       <div class="box" id="prompt-box"><h2>&gt;&gt; WHAT IT COVERS</h2>
@@ -82,13 +84,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
           <li>Tools and models</li><li>Configuration</li><li>Context and memory</li><li>Planning</li><li>Research workflow</li><li>Long runs</li><li>Challenging the model</li><li>Quality gates</li><li>Code quality</li><li>Reproducibility</li><li>Security and data</li><li>Your role</li><li>Improving the setup</li><li>Cost and lessons</li>
         </ol>
         <div class="bar"><span>THE PROMPT</span><button class="btn" id="copy2" type="button">COPY PROMPT</button></div>
-<pre id="prompt">Survey by Jakob Snel: how researchers work with coding agents (jakobsnl.github.io/attributing-cohens-d/agents). Goal: work efficiently and still trust the results.
+<pre id="prompt">This is an anonymous survey on how researchers work with coding agents.
+Its goal is to gather evidence on how to create trustworthy results efficiently.
 
-1. Read only. Inspect your own config and this project: context files, rules, skills, commands, subagents, hooks, MCP and tool configs, permissions, CI, linters, pre-commit, tests, experiment configs, commit history. ls, cat and git log are fine. No edits, runs or installs.
+1. Read only. Inspect your own config and this project: context files, rules, skills, commands, subagents, hooks, MCP and tool configs, permissions, CI, linters, pre-commit, tests, experiment configs, commit history. ls, cat and git log are fine. No edits, runs or installs, except the send command in step 5.
 2. Ask once. All open questions in one message, at most 10, each with your best guess. A skipped question means "unknown".
 3. Fill in the template. Describe actual practice, not ideals. Keep every heading and key. Give one concrete example where possible. Tag each bullet [files], [me] or [inferred]. Short bullets in English, no repeats.
 4. Leave out secrets, hostnames, file paths, names of people or organisations, unpublished results and the research topic.
-5. Return one markdown block.
+5. Show me the result and ask if I want to send it. Only if I say yes, send it as plain text:
+curl -sSL -H "Content-Type: text/plain" --data-binary @- https://script.google.com/macros/s/AKfycbziajBKFqmhvNYRvpqM6fpTi-fRKIbXUmGT0t5aL8ak9PhuH8magz4Uy1JxBc45b50VTg/exec &lt;&lt;'EOF'
+(the filled template)
+EOF
+The reply should be "received". If sending fails or I say no, give me the markdown block so I can email it.
 
 === TEMPLATE ===
 
@@ -154,14 +161,13 @@ Monthly spend, time saved and lost, what went wrong, advice for beginners.</pre>
 
       <div class="box"><h2>&gt;&gt; GOOD TO KNOW</h2>
         <div class="faq">
-          <details><summary>What happens with my answer?</summary><p>It goes into an overview on this page: common patterns, trusted checks and a starter setup to copy. Everyone who takes part hears when it is up.</p></details>
-          <details><summary>Anonymous?</summary><p>In everything published, yes. Only I see who sent it. Credit only if you ask. No names, paths or research content go in, and you check before sending.</p></details>
-          <details><summary>Rather not email?</summary><p>Use <a href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">LinkedIn</a>. Email: jakobsnelnotavailable@gmail.com</p></details>
+          <details><summary>What happens with my answer?</summary><p>I\'ll compare the answers section by section and publish the insights here and on <a href="https://www.linkedin.com/in/jakobsnel/" target="_blank" rel="noopener">LinkedIn</a>. The anonymised answers go up here too, so anyone can check the analysis.</p></details>
+          <details><summary>Anonymous?</summary><p>Yes. Answers your agent sends come without name or email, and paths, names and research topics are left out. You see everything before it's sent. If you email it instead, I remove your address before anything is published.</p></details>
         </div>
       </div>
 
     </main>
-    <footer><span>Jakob Snel · <a href="../">Attributing Cohen's d</a>, ATTRIB @ NeurIPS 2026</span><span>Thanks for sharing!</span></footer>
+    <footer><span>Jakob Snel · <a href="../">Attributing Cohen's d</a>, ATTRIB @ NeurIPS 2026</span><span>Thanks!</span></footer>
   </div>
 </div>
 
