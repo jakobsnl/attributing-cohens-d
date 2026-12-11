@@ -114,7 +114,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
         <div class="grid two">
           <div class="col">
             <div class="box"><h2>&gt;&gt; TL;DR</h2>
-              <p class="key">Normative age models are trained on prediction loss but judged by how well the age gap separates patients from controls. We attribute that separation, Cohen's <i>d</i>, directly to individual training samples. Removing the 10% most influential samples raises held out <i>d</i> in all four diseases and every seed, while random removal of the same number does nothing.</p>
+              <p class="key">Normative age models are trained to predict age but are judged by how well the age gap separates patients from controls. We attribute that separation, the clinical effect size Cohen's <i>d</i>, directly to individual training samples. Removing the 10% most influential training samples raises the held out clinical effect size in all four diseases. Removing the same number of random samples leaves the clinical effect size flat.</p>
             </div>
             <div class="box grow"><h2>&gt;&gt; ABSTRACT</h2>
               <div class="cols2">
@@ -124,7 +124,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
             </div>
           </div>
           <div class="col">
-            <div class="box grow ch"><h2>&gt;&gt; CHANGE IN D</h2>
+            <div class="box grow ch"><h2>&gt;&gt; CHANGE IN CLINICAL EFFECT SIZE COHEN'S D</h2>
               <span class="tag">TOP 10% REMOVED</span>
               <div class="nums">
                 <div class="num"><b>+30%</b><span>Multiple sclerosis<br><small>brain age, 0.67 → 0.87</small></span></div>
