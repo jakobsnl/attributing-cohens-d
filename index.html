@@ -70,25 +70,18 @@ a.li{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.
 .bar{height:6px;background:#e8f6f9;border:1px solid var(--navy);border-top:0}
 .bar i{display:block;height:100%;background:var(--mag);transition:width .2s steps(4)}
 .hint{font:8px/1.8 var(--head);color:var(--grey);margin-top:10px;text-align:center}
-/* poster */
-.pwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.pbtn{display:block;padding:0;border:2px solid var(--navy);background:#fff;cursor:zoom-in}
-.pbtn img{display:block;width:100%;height:auto}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(0,60,85,.94);display:none;overflow:auto}
-.lb.open{display:block}
-.lb img{display:block;width:min(100%,1100px);margin:0 auto;cursor:zoom-in;background:#fff}
-.lb.z img{width:220%;max-width:none;cursor:zoom-out}
-.lbx{position:fixed;top:12px;right:12px;z-index:51;width:40px;height:36px}
 /* paper */
 .reader{height:min(78vh,980px);overflow-y:auto;background:#e8f6f9;border:2px solid var(--navy);padding:14px;display:grid;gap:14px;justify-items:center}
 .reader img{width:min(100%,740px);height:auto;aspect-ratio:612/792;background:#fff;border:1px solid #81cbe4}
+.reader.poster{height:auto}
+.reader.poster img{width:min(100%,900px);aspect-ratio:3603/5020}
 pre{overflow-x:auto;background:#e8f6f9;color:#004f70;border:1px solid #9fd3e6;padding:16px;font:12px/1.6 Consolas,monospace;margin:0}
 .btn{font:9px/1 var(--head);background:var(--mag);color:#fff;border:2px solid #b00c71;padding:10px 12px;cursor:pointer;letter-spacing:1px;min-height:36px}
 .btn:hover{background:#b00c71}
 a.btn{display:inline-block;text-decoration:none}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 18px;border-top:2px solid var(--navy);background:#e8f6f9;font-size:11px;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){.marq .track{animation-duration:80s}.view.on{animation:none}}
-@media(max-width:700px){.grid,.pwrap{grid-template-columns:1fr}.page{margin:10px 6px}main{padding:10px}header h1{font-size:11px}nav a{padding:12px 10px;font-size:9px}.cta{display:none}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.page{margin:10px 6px}main{padding:10px}header h1{font-size:11px}nav a{padding:12px 10px;font-size:9px}.cta{display:none}}
 </style>
 </head>
 <body>
@@ -150,14 +143,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       </section>
 
       <section class="view" id="v-poster">
-        <div class="pwrap">
-          <button class="pbtn" id="popen" aria-label="Open poster"><img src="img/poster.jpg" alt="ATTRIB 2026 poster" loading="lazy"></button>
-          <div class="box"><h2>&gt;&gt; POSTER</h2>
-            <p>Presented at the ATTRIB workshop, NeurIPS 2026 in Sydney.</p>
-            <p>Click the poster to open it, click again to zoom in.</p>
-            <p><a class="btn" href="pdf/poster.pdf" download>DOWNLOAD POSTER PDF</a></p>
-          </div>
-        </div>
+        <div class="deckhead"><span>POSTER</span><span>ATTRIB WORKSHOP // NEURIPS 2026</span></div>
+        <div class="reader poster"><img src="img/poster.jpg" alt="ATTRIB 2026 poster" loading="lazy"></div>
       </section>
 
       <section class="view" id="v-paper">
@@ -188,7 +175,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <footer><span>Funded by the DFG, project IDs 565356445 and 586414057. UK Biobank project 33073.</span><span>© 2026 <a class="li" href="https://scholar.google.de/citations?user=aDKCC4IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Snel</a> &amp; <a class="li" href="https://scholar.google.de/citations?user=9sGDVzAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Schulz</a></span></footer>
   </div>
 </div>
-<div class="lb" id="lb" role="dialog" aria-label="Poster"><button class="ab lbx" id="lbx" aria-label="Close">✕</button><img src="img/poster.jpg" alt="ATTRIB 2026 poster, full size" id="lbimg"></div>
 
 <script>
 {
@@ -215,20 +201,10 @@ $('deck').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClient
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():$('deck').requestFullscreen().catch(()=>{})}catch(e){}};
 $('fs').onclick=fs;
 addEventListener('keydown',e=>{
-  if($('lb').classList.contains('open')){if(e.key==='Escape')closeLb();return}
   if(!$('v-slides').classList.contains('on'))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}
   else if(e.key==='f'||e.key==='F')fs()});
-
-/* poster */
-const lb=$('lb');
-const closeLb=()=>{lb.classList.remove('open','z');document.body.style.overflow=''};
-$('popen').onclick=()=>{lb.classList.add('open');document.body.style.overflow='hidden';$('lbx').focus()};
-$('lbx').onclick=closeLb;
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-$('lbimg').onclick=e=>{const zin=!lb.classList.contains('z');const r=e.target.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
-  lb.classList.toggle('z');if(zin){const im=e.target;lb.scrollLeft=fx*im.offsetWidth-innerWidth/2;lb.scrollTop=fy*im.offsetHeight-innerHeight/2}};
 
 /* paper */
 let loaded=false;
